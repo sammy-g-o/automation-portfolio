@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giwa Abdulsamad — AI Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F4F3EF;
+    --surface: #FFFFFF;
+    --dark: #141414;
+    --accent: #1A6645;
+    --accent-mid: #2E8B5A;
+    --accent-light: #E6F4EE;
+    --accent-text: #145238;
+    --muted: #6B7280;
+    --muted-light: #9CA3AF;
+    --border: #E2DED5;
+    --border-strong: #C5BFB3;
+    --make-bg: #FFF3E8;
+    --make-text: #8B4513;
+    --make-border: #F5C59A;
+    --n8n-bg: #EEF0FF;
+    --n8n-text: #3730A3;
+    --n8n-border: #C7D2FE;
+    --tag-bg: #F0EEE8;
+    --tag-text: #4B4842;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 243, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+  }
+
+  section { padding: 5rem 0; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 0 5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    font-size: 1.125rem;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 15px;
+  }
+
+  .stat-label { color: var(--muted); }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+  }
+
+  .section-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted-light);
+  }
+
+  /* ── PROJECT GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 560px) {
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .project-card.featured {
+    border-color: var(--accent);
+    border-width: 1.5px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+
+  .platform-badge {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-make {
+    background: var(--make-bg);
+    color: var(--make-text);
+    border: 1px solid var(--make-border);
+  }
+
+  .badge-n8n {
+    background: var(--n8n-bg);
+    color: var(--n8n-text);
+    border: 1px solid var(--n8n-border);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FLOW CHAIN ── */
+  .flow-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .flow-node {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--tag-text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .flow-node.trigger {
+    background: var(--accent-light);
+    color: var(--accent-text);
+    border-color: #AADCC2;
+  }
+
+  .flow-arrow {
+    font-size: 11px;
+    color: var(--muted-light);
+    flex-shrink: 0;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {}
+
+  .skill-group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 13px;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    transition: background 0.15s;
+    margin-top: 0.25rem;
+  }
+
+  .cta-btn:hover { background: var(--accent-mid); text-decoration: none; color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark);
+  }
+
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted-light);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Giwa Abdulsamad</span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">AI Automation Specialist</p>
+    <h1>I build systems<br>that run themselves.</h1>
+    <p class="hero-desc">
+      End-to-end automation architect on Make.com and n8n. I design workflows that connect CRMs, calendars, AI agents, and communication platforms into operational infrastructure that scales — so teams spend time on work that matters.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <span class="stat-num">11</span>
+        <span class="stat-label">production workflows</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">2</span>
+        <span class="stat-label">platforms — Make.com & n8n</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">tool integrations</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="work">
+  <div class="container">
+    <div class="section-header">
+      <h2>Automation Work</h2>
+      <span class="section-count">11 workflows</span>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- 1 -->
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">AI Email Triage System</span>
+          <span class="platform-badge badge-n8n">n8n</span>
+        </div>
+        <p class="card-desc">Incoming emails are automatically classified by department (HR, Sales, Marketing, Customer Support) by an OpenAI GPT-4o agent, summarised into a 1–2 sentence action brief, and routed to the correct Slack channel — no human involvement. Strict JSON output enforced via structured output parser and prompt engineering.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Gmail Trigger</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">AI Agent (GPT-4o)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Output Parser</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Switch Router</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Slack (×4 channels)</span>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Consultation Booking Pipeline</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Full client intake automation: a branded HTML form fires a webhook, a code module parses the submission and handles Africa/Lagos timezone logic, creates a Google Calendar event, dispatches a confirmation email, and logs the booking to Sheets — all within 60 seconds, 24/7.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Webhook (Form)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">HTTP Request</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (TZ logic)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google Calendar</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail</span>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Social Media Content Automation</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">A Google Sheets content calendar drives automated post copy and article generation via an AI Agent module, feeds image prompts to Pollinations.ai for visuals, then publishes to LinkedIn and Instagram. Orchestrator + platform sub-scenario architecture for clean separation of concerns.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Google Sheets</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">AI Agent</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Pollinations.ai</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">LinkedIn</span>
+          <span class="flow-arrow">/</span>
+          <span class="flow-node">Instagram</span>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Monday.com Lead Alert & CRM Sync</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">When a new lead is added to a Monday.com board, the workflow fetches the full item, dispatches a Gmail alert to the team, and updates the board column to mark it as alerted — keeping CRM data and communications in sync automatically.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Monday.com (new item)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Get Item</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail Alert</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Update Column</span>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">24-Hour Session Reminder</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Runs on a schedule to filter upcoming consultations from Google Sheets, calculates which sessions are 24 hours away using a custom code module, and sends personalised reminder emails — eliminating missed appointments without any manual follow-up.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Schedule Trigger</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Sheets Filter</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (date logic)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail Reminder</span>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Proposal Follow-Up Automator</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Watches for a column value change in Monday.com (e.g. proposal status set to "Sent"), extracts relevant variables, and auto-creates a follow-up Google Calendar event for the sales team — so no proposal slips through without a scheduled chase.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Monday.com (col. change)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Set Variables</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google Calendar Event</span>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">LLM Email-to-Slack Router</span>
+          <span class="platform-badge badge-n8n">n8n</span>
+        </div>
+        <p class="card-desc">Gmail-triggered workflow that passes incoming emails through an OpenRouter LLM (LangChain chain node) for classification and summarisation, then uses a switch node to route the result to the appropriate Slack channel.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Gmail Trigger</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">LLM Chain (OpenRouter)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Switch</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Slack</span>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Client Booking Logger</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Watches Google Calendar for new events matching "consultation," logs all booking details to a Google Sheets record, and dispatches a confirmation email — creating a reliable single source of truth for all booked sessions.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Google Calendar Watch</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Sheets Log</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail Confirmation</span>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Business Health Check Pipeline</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Triggered by a Google Forms submission, this workflow processes lead data through a code module, stores a structured record in Google Sheets, and fires an HTTP request to a downstream webhook for further processing or CRM ingestion.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Google Forms</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (processing)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google Sheets</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">HTTP Request</span>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Event Feedback Capture</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">A custom webhook receives event feedback form submissions and writes structured rows directly to a Google Sheet for tracking and analysis — simple, reliable, and zero-latency data capture without a third-party form tool.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Custom Webhook</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google Sheets (add row)</span>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Content Text Automation</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Reads filtered rows from a Google Sheets content schedule, routes each item through a branching router, and aggregates output for batch processing — the scheduling backbone for multi-platform content operations.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sheets Filter</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Router</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Aggregator</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tools & Skills</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <p class="skill-group-label">Automation Platforms</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Make.com</span>
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">Webhook architecture</span>
+          <span class="skill-tag">Sub-scenarios</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">AI & LLMs</p>
+        <div class="skill-tags">
+          <span class="skill-tag">OpenAI GPT-4o</span>
+          <span class="skill-tag">OpenRouter</span>
+          <span class="skill-tag">Pollinations.ai</span>
+          <span class="skill-tag">AI Agent config</span>
+          <span class="skill-tag">Prompt engineering</span>
+          <span class="skill-tag">Structured output</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Work & PM Tools</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Monday.com</span>
+          <span class="skill-tag">Slack</span>
+          <span class="skill-tag">Google Workspace</span>
+          <span class="skill-tag">Notion</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Integrations</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Calendar</span>
+          <span class="skill-tag">Gmail</span>
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Google Forms</span>
+          <span class="skill-tag">HTTP modules</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Code & Logic</p>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">JSON schema</span>
+          <span class="skill-tag">Timezone logic</span>
+          <span class="skill-tag">Date arithmetic</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Operations Design</p>
+        <div class="skill-tags">
+          <span class="skill-tag">CRM pipeline design</span>
+          <span class="skill-tag">Client onboarding</span>
+          <span class="skill-tag">Lead management</span>
+          <span class="skill-tag">Process documentation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CONTACT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <h2>About</h2>
+        </div>
+        <p>I'm an automation architect based in Ibadan, Nigeria, building operational infrastructure for consulting businesses. My work at Amona Consulting spans client intake, CRM automation, AI-powered triage systems, and content operations — all designed to run without manual intervention.</p>
+        <p>I specialise in Make.com and n8n, with a focus on connecting AI tools into reliable, production-grade workflows. I think in systems: every automation I build is modular, documented, and designed for non-technical teams to operate without needing to understand what's under the hood.</p>
+        <p>Available for U.S. business hours (EST overlap). Open to full-time or part-time remote engagements.</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Get in touch</h3>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span>a.giwa.dev@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0 0 1 1.18 2 2 0 013 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <span>+234 704 921 5652</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span>Ibadan, Nigeria (WAT · UTC+1)</span>
+        </div>
+        <a href="mailto:a.giwa.dev@gmail.com" class="cta-btn">
+          Send a message
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-name">Giwa Abdulsamad Olamide</span>
+      <span class="footer-note">AI Automation Specialist · Make.com · n8n</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
