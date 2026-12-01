@@ -190,7 +190,7 @@
   /* ── PROJECT GRID ── */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
     gap: 1rem;
   }
 
@@ -250,6 +250,12 @@
     border: 1px solid var(--make-border);
   }
 
+  .badge-voiceflow {
+    background: #F3EEFF;
+    color: #5B21B6;
+    border: 1px solid #DDD0FB;
+  }
+
   .badge-n8n {
     background: var(--n8n-bg);
     color: var(--n8n-text);
@@ -260,6 +266,29 @@
     font-size: 14px;
     color: var(--muted);
     line-height: 1.65;
+  }
+
+  .group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 2.5rem 0 1rem;
+  }
+  .group-title:first-of-type { margin-top: 0; }
+
+  .client-tag {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-text);
+    background: var(--accent-light);
+    border: 1px solid #AADCC2;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: -0.25rem;
   }
 
   /* ── FLOW CHAIN ── */
@@ -461,16 +490,16 @@
     <p class="hero-eyebrow">AI Automation Specialist</p>
     <h1>I build systems<br>that run themselves.</h1>
     <p class="hero-desc">
-      End-to-end automation architect on Make.com and n8n. I design workflows that connect CRMs, calendars, AI agents, and communication platforms into operational infrastructure that scales — so teams spend time on work that matters.
+      End-to-end automation architect on Make.com and n8n, with chatbots built in Voiceflow. I design workflows that connect CRMs, calendars, AI agents, and communication platforms into operational infrastructure that scales — so teams spend time on work that matters.
     </p>
     <div class="hero-stats">
       <div class="stat-pill">
-        <span class="stat-num">11</span>
-        <span class="stat-label">production workflows</span>
+        <span class="stat-num">21</span>
+        <span class="stat-label">documented workflows</span>
       </div>
       <div class="stat-pill">
-        <span class="stat-num">2</span>
-        <span class="stat-label">platforms — Make.com & n8n</span>
+        <span class="stat-num">3</span>
+        <span class="stat-label">platforms — Make.com, n8n & Voiceflow</span>
       </div>
       <div class="stat-pill">
         <span class="stat-num">15+</span>
@@ -485,18 +514,17 @@
   <div class="container">
     <div class="section-header">
       <h2>Automation Work</h2>
-      <span class="section-count">11 workflows</span>
+      <span class="section-count">21 workflows</span>
     </div>
 
+    <h3 class="group-title">AI &amp; Agents</h3>
     <div class="projects-grid">
-
-      <!-- 1 -->
       <div class="project-card featured">
         <div class="card-top">
           <span class="card-title">AI Email Triage System</span>
           <span class="platform-badge badge-n8n">n8n</span>
         </div>
-        <p class="card-desc">Incoming emails are automatically classified by department (HR, Sales, Marketing, Customer Support) by an OpenAI GPT-4o agent, summarised into a 1–2 sentence action brief, and routed to the correct Slack channel — no human involvement. Strict JSON output enforced via structured output parser and prompt engineering.</p>
+        <p class="card-desc">Incoming emails are classified by department (HR, Sales, Marketing, Customer Support) by an OpenAI GPT-4o agent, summarised into a 1–2 sentence action brief, and routed to the correct Slack channel with no human involvement. Strict JSON output is enforced through a structured output parser and prompt engineering.</p>
         <div class="flow-chain">
           <span class="flow-node trigger">Gmail Trigger</span>
           <span class="flow-arrow">→</span>
@@ -509,14 +537,216 @@
           <span class="flow-node">Slack (×4 channels)</span>
         </div>
       </div>
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Voiceflow Chatbots</span>
+          <span class="platform-badge badge-voiceflow">Voiceflow</span>
+        </div>
+        <p class="card-desc">Conversational chatbots designed and built in Voiceflow: conversation flows, intents and responses, ready to connect to the same webhook, REST API and CRM workflows I build in Make.com and n8n.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">User message</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Voiceflow conversation flow</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Webhook / API call</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Reply</span>
+        </div>
+      </div>
 
-      <!-- 2 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">LLM Email-to-Slack Router</span>
+          <span class="platform-badge badge-n8n">n8n</span>
+        </div>
+        <p class="card-desc">Gmail-triggered workflow that passes incoming emails through an OpenRouter LLM (LangChain chain node) for classification and summarisation, then uses a switch node to route the result to the right Slack channel.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Gmail Trigger</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">LLM Chain (OpenRouter)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Switch</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Slack</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Zoom Meeting Summary Logger</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Scheduled weekday run that calls the Zoom REST API through the universal module, finds the day's meetings, pulls each AI meeting summary, strips Zoom markdown and task links with a JavaScript code module, and appends a clean record to Google Sheets, giving the team a searchable log of every stand-up.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Schedule (weekdays)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Zoom API: past meetings</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Filter: today</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Zoom API: summary</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (clean text)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google Sheets</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="group-title">Client Projects</h3>
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Melanin-Reach: Marketing &amp; CRM Automation</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <span class="client-tag">Client project · Melanin Rich Minds</span>
+        <p class="card-desc">Built independently for Melanin Rich Minds, a mastermind community business. A Make.com scenario takes each new WildApricot contact, signs newsletter opt-ins up to a Brevo list with an automated welcome email, and de-duplicates against ClickUp to create or update the contact. Brevo membership-level sequences give each tier its own onboarding. A second scenario syncs every lead from 12 lead-magnet landing pages (feeding Brevo forms and a Mastermind promo sequence) into WildApricot and ClickUp. I moved the planned stack from Zapier to Make.com after a cost comparison, lowering the client's ongoing tooling cost.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">WildApricot (new contact)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Brevo list + welcome email</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">ClickUp dedupe + upsert</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Brevo tier sequences</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Lead sync to WildApricot / ClickUp</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="group-title">Client Lifecycle</h3>
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Client Onboarding Provisioning</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">One trigger sets up a new engagement end to end. A router branches by service package, builds the client's Google Drive folder tree (Marketing, Management, HR, Finance, Admin), copies the right templates into each folder, schedules the Zoom kickoff, sends the welcome emails and writes the links back to the client register.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sub-scenario trigger</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Router (by package)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Drive folders + template copies</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Zoom kickoff</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Welcome emails</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Update register row</span>
+        </div>
+      </div>
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">Consultant Assignment &amp; Status Orchestrator</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Watches the client register for changed cells. When a consultant is assigned, the consultant gets a briefing email with the client details. When the status flips to paid, proposal sent or work completed, the scenario hands off to the matching sub-scenario, so a single sheet drives the whole pipeline.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sheets: watch cells</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Router (status)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Email to consultant</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Call sub-scenarios</span>
+        </div>
+      </div>
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">3-Email Proposal Follow-Up Sequence</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">A scheduled run finds proposals still awaiting a reply, uses a code module to work out days since sending, and routes each to a follow-up on day 2, day 6 or day 12. Every send writes its stage back to the sheet, so nobody is emailed twice and every proposal gets a chase.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sheets filter</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (days elapsed)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Router (2 / 6 / 12 days)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Email</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Update stage</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Proposal Contact Sync (REST API)</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Reusable sub-scenario that takes a prospect's name, email and phone and POSTs them to the SendPulse address-book REST API with a JSON body and API-key auth, so any parent scenario can enrol a lead in an email sequence with one call.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sub-scenario inputs</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">HTTP POST (JSON)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">SendPulse address book</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Client Feedback &amp; Review Loop</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">When work is completed, a branded email carries a feedback form link. A second scenario watches the form and runs each response through a scoring module (ratings, Excellent-to-Poor scales, referral likelihood, comparison to other firms). A router then decides whether the client gets the Google review link, so public review requests target satisfied clients.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Form response</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code (score)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Router (send link?)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Google review request</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Zoom Link &amp; Appointment Store</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">A webhook fires on a new booking. The scenario adds a Zoom link to the Google Calendar event, emails the confirmation and logs the appointment details to Google Sheets.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Webhook</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Code</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Calendar update</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Sheets row</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Attendance Check</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Compares registrants in the booking sheet with Zoom participant lists from past meetings, matching on session start time, and branches on attendance to send the right follow-up email.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Sheets filter</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Zoom: past instances</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Zoom: participants</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">If / else</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Follow-up email</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="group-title">Booking, Leads &amp; Intake</h3>
+    <div class="projects-grid">
       <div class="project-card featured">
         <div class="card-top">
           <span class="card-title">Consultation Booking Pipeline</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">Full client intake automation: a branded HTML form fires a webhook, a code module parses the submission and handles Africa/Lagos timezone logic, creates a Google Calendar event, dispatches a confirmation email, and logs the booking to Sheets — all within 60 seconds, 24/7.</p>
+        <p class="card-desc">A branded HTML form fires a webhook. A code module parses the submission and handles Africa/Lagos timezone logic, then the scenario creates a Google Calendar event, sends the confirmation email and logs the booking to Sheets, all within 60 seconds, 24/7.</p>
         <div class="flow-chain">
           <span class="flow-node trigger">Webhook (Form)</span>
           <span class="flow-arrow">→</span>
@@ -529,161 +759,130 @@
           <span class="flow-node">Gmail</span>
         </div>
       </div>
-
-      <!-- 3 -->
-      <div class="project-card featured">
-        <div class="card-top">
-          <span class="card-title">Social Media Content Automation</span>
-          <span class="platform-badge badge-make">Make.com</span>
-        </div>
-        <p class="card-desc">A Google Sheets content calendar drives automated post copy and article generation via an AI Agent module, feeds image prompts to Pollinations.ai for visuals, then publishes to LinkedIn and Instagram. Orchestrator + platform sub-scenario architecture for clean separation of concerns.</p>
-        <div class="flow-chain">
-          <span class="flow-node trigger">Google Sheets</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">AI Agent</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Pollinations.ai</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">LinkedIn</span>
-          <span class="flow-arrow">/</span>
-          <span class="flow-node">Instagram</span>
-        </div>
-      </div>
-
-      <!-- 4 -->
-      <div class="project-card">
-        <div class="card-top">
-          <span class="card-title">Monday.com Lead Alert & CRM Sync</span>
-          <span class="platform-badge badge-make">Make.com</span>
-        </div>
-        <p class="card-desc">When a new lead is added to a Monday.com board, the workflow fetches the full item, dispatches a Gmail alert to the team, and updates the board column to mark it as alerted — keeping CRM data and communications in sync automatically.</p>
-        <div class="flow-chain">
-          <span class="flow-node trigger">Monday.com (new item)</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Get Item</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Gmail Alert</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Update Column</span>
-        </div>
-      </div>
-
-      <!-- 5 -->
       <div class="project-card">
         <div class="card-top">
           <span class="card-title">24-Hour Session Reminder</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">Runs on a schedule to filter upcoming consultations from Google Sheets, calculates which sessions are 24 hours away using a custom code module, and sends personalised reminder emails — eliminating missed appointments without any manual follow-up.</p>
+        <p class="card-desc">Runs on a schedule, filters upcoming consultations from Google Sheets, uses a code module to find sessions 24 hours away and sends personalised reminder emails, cutting no-shows without manual follow-up.</p>
         <div class="flow-chain">
-          <span class="flow-node trigger">Schedule Trigger</span>
+          <span class="flow-node trigger">Schedule</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Sheets Filter</span>
+          <span class="flow-node">Sheets filter</span>
           <span class="flow-arrow">→</span>
           <span class="flow-node">Code (date logic)</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Gmail Reminder</span>
+          <span class="flow-node">Gmail reminder</span>
         </div>
       </div>
-
-      <!-- 6 -->
-      <div class="project-card">
-        <div class="card-top">
-          <span class="card-title">Proposal Follow-Up Automator</span>
-          <span class="platform-badge badge-make">Make.com</span>
-        </div>
-        <p class="card-desc">Watches for a column value change in Monday.com (e.g. proposal status set to "Sent"), extracts relevant variables, and auto-creates a follow-up Google Calendar event for the sales team — so no proposal slips through without a scheduled chase.</p>
-        <div class="flow-chain">
-          <span class="flow-node trigger">Monday.com (col. change)</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Set Variables</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Google Calendar Event</span>
-        </div>
-      </div>
-
-      <!-- 7 -->
-      <div class="project-card">
-        <div class="card-top">
-          <span class="card-title">LLM Email-to-Slack Router</span>
-          <span class="platform-badge badge-n8n">n8n</span>
-        </div>
-        <p class="card-desc">Gmail-triggered workflow that passes incoming emails through an OpenRouter LLM (LangChain chain node) for classification and summarisation, then uses a switch node to route the result to the appropriate Slack channel.</p>
-        <div class="flow-chain">
-          <span class="flow-node trigger">Gmail Trigger</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">LLM Chain (OpenRouter)</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Switch</span>
-          <span class="flow-arrow">→</span>
-          <span class="flow-node">Slack</span>
-        </div>
-      </div>
-
-      <!-- 8 -->
       <div class="project-card">
         <div class="card-top">
           <span class="card-title">Client Booking Logger</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">Watches Google Calendar for new events matching "consultation," logs all booking details to a Google Sheets record, and dispatches a confirmation email — creating a reliable single source of truth for all booked sessions.</p>
+        <p class="card-desc">Watches Google Calendar for new consultation events, logs the booking details to Google Sheets and sends a confirmation email, creating one source of truth for every booked session.</p>
         <div class="flow-chain">
-          <span class="flow-node trigger">Google Calendar Watch</span>
+          <span class="flow-node trigger">Calendar watch</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Sheets Log</span>
+          <span class="flow-node">Sheets log</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Gmail Confirmation</span>
+          <span class="flow-node">Gmail confirmation</span>
         </div>
       </div>
-
-      <!-- 9 -->
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Monday.com Lead Alert &amp; CRM Sync</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">When a new lead lands on a Monday.com board, the workflow fetches the full item, emails the team and updates the board column to mark it alerted, keeping CRM data and communications in sync.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Monday.com (new item)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Get item</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Gmail alert</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Update column</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Proposal Follow-Up Automator</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Watches a Monday.com column for a status change (e.g. proposal set to "Sent"), extracts the variables and creates a follow-up Google Calendar event for the sales team.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Monday.com (col. change)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Set variables</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Calendar event</span>
+        </div>
+      </div>
       <div class="project-card">
         <div class="card-top">
           <span class="card-title">Business Health Check Pipeline</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">Triggered by a Google Forms submission, this workflow processes lead data through a code module, stores a structured record in Google Sheets, and fires an HTTP request to a downstream webhook for further processing or CRM ingestion.</p>
+        <p class="card-desc">A Google Forms submission is processed by a code module, stored as a structured record in Google Sheets and passed by HTTP request to a downstream webhook for further processing. I later debugged and fixed the integration where health check answers weren't being passed through.</p>
         <div class="flow-chain">
           <span class="flow-node trigger">Google Forms</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Code (processing)</span>
+          <span class="flow-node">Code</span>
           <span class="flow-arrow">→</span>
           <span class="flow-node">Google Sheets</span>
           <span class="flow-arrow">→</span>
           <span class="flow-node">HTTP Request</span>
         </div>
       </div>
-
-      <!-- 10 -->
       <div class="project-card">
         <div class="card-top">
           <span class="card-title">Event Feedback Capture</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">A custom webhook receives event feedback form submissions and writes structured rows directly to a Google Sheet for tracking and analysis — simple, reliable, and zero-latency data capture without a third-party form tool.</p>
+        <p class="card-desc">A custom webhook receives event feedback submissions and writes structured rows straight to Google Sheets, with no third-party form tool.</p>
         <div class="flow-chain">
-          <span class="flow-node trigger">Custom Webhook</span>
+          <span class="flow-node trigger">Custom webhook</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Google Sheets (add row)</span>
+          <span class="flow-node">Sheets (add row)</span>
         </div>
       </div>
+    </div>
 
-      <!-- 11 -->
+    <h3 class="group-title">Monitoring &amp; Alerts</h3>
+    <div class="projects-grid">
       <div class="project-card">
         <div class="card-top">
-          <span class="card-title">Content Text Automation</span>
+          <span class="card-title">Task Deadline Reminders</span>
           <span class="platform-badge badge-make">Make.com</span>
         </div>
-        <p class="card-desc">Reads filtered rows from a Google Sheets content schedule, routes each item through a branching router, and aggregates output for batch processing — the scheduling backbone for multi-platform content operations.</p>
+        <p class="card-desc">Scans the client activity tracker for tasks due soon or overdue. A nested router sends each task owner a personalised reminder (due in 2 days, in a day or today), while overdue items are aggregated into one HTML digest for management.</p>
         <div class="flow-chain">
-          <span class="flow-node trigger">Sheets Filter</span>
+          <span class="flow-node trigger">Sheets filter</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Router</span>
+          <span class="flow-node">Router (due / overdue)</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Aggregator</span>
+          <span class="flow-node">Router (by owner)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Email reminder / digest</span>
         </div>
       </div>
-
+      <div class="project-card">
+        <div class="card-top">
+          <span class="card-title">Engagement Expiry Alert</span>
+          <span class="platform-badge badge-make">Make.com</span>
+        </div>
+        <p class="card-desc">Daily check of the client register for active engagements ending within 20 days. The matches are aggregated into a branded HTML table (client, type, lead, end date, days left) and emailed to the lead consultant.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Schedule</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Sheets filter (≤ 20 days)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Text aggregator (HTML rows)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Email digest</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -701,8 +900,12 @@
         <div class="skill-tags">
           <span class="skill-tag">Make.com</span>
           <span class="skill-tag">n8n</span>
+          <span class="skill-tag">Voiceflow</span>
+          <span class="skill-tag">Chatbot design</span>
           <span class="skill-tag">Webhook architecture</span>
           <span class="skill-tag">Sub-scenarios</span>
+          <span class="skill-tag">Router &amp; filter logic</span>
+          <span class="skill-tag">Scheduled &amp; on-demand runs</span>
         </div>
       </div>
 
@@ -711,7 +914,6 @@
         <div class="skill-tags">
           <span class="skill-tag">OpenAI GPT-4o</span>
           <span class="skill-tag">OpenRouter</span>
-          <span class="skill-tag">Pollinations.ai</span>
           <span class="skill-tag">AI Agent config</span>
           <span class="skill-tag">Prompt engineering</span>
           <span class="skill-tag">Structured output</span>
@@ -725,6 +927,8 @@
           <span class="skill-tag">Slack</span>
           <span class="skill-tag">Google Workspace</span>
           <span class="skill-tag">Notion</span>
+          <span class="skill-tag">ClickUp</span>
+          <span class="skill-tag">Zoom</span>
         </div>
       </div>
 
@@ -735,8 +939,13 @@
           <span class="skill-tag">Gmail</span>
           <span class="skill-tag">Google Sheets</span>
           <span class="skill-tag">Google Forms</span>
+          <span class="skill-tag">Brevo</span>
+          <span class="skill-tag">SendPulse</span>
+          <span class="skill-tag">WildApricot</span>
+          <span class="skill-tag">Google Drive</span>
           <span class="skill-tag">HTTP modules</span>
           <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Webhooks</span>
         </div>
       </div>
 
@@ -758,6 +967,8 @@
           <span class="skill-tag">Client onboarding</span>
           <span class="skill-tag">Lead management</span>
           <span class="skill-tag">Process documentation</span>
+          <span class="skill-tag">Email marketing sequences</span>
+          <span class="skill-tag">Monitoring &amp; alerting</span>
         </div>
       </div>
 
@@ -773,9 +984,9 @@
         <div class="section-header" style="margin-bottom: 1.5rem;">
           <h2>About</h2>
         </div>
-        <p>I'm an automation architect based in Ibadan, Nigeria, building operational infrastructure for consulting businesses. My work at Amona Consulting spans client intake, CRM automation, AI-powered triage systems, and content operations — all designed to run without manual intervention.</p>
-        <p>I specialise in Make.com and n8n, with a focus on connecting AI tools into reliable, production-grade workflows. I think in systems: every automation I build is modular, documented, and designed for non-technical teams to operate without needing to understand what's under the hood.</p>
-        <p>Available for U.S. business hours (EST overlap). Open to full-time or part-time remote engagements.</p>
+        <p>I'm an automation architect based in Lagos, Nigeria, building operational infrastructure for consulting businesses. My work at Amona Consulting spans client intake and onboarding, CRM automation, proposal follow-up, meeting intelligence and deadline monitoring. Separately, I built marketing and CRM automation for Melanin Rich Minds, an AI email triage system on n8n with OpenAI GPT-4o, and conversational chatbots in Voiceflow. All of it is designed to run without manual intervention.</p>
+        <p>I specialise in Make.com, n8n and Voiceflow, with a focus on connecting AI tools into reliable, production-grade workflows. I think in systems: every automation I build is modular, documented, and designed for non-technical teams to operate without needing to understand what's under the hood.</p>
+        <p>Based in Lagos and open to full-time roles in Lagos or remote, with EST overlap available if needed.</p>
       </div>
 
       <div class="contact-card">
@@ -796,7 +1007,7 @@
           <div class="contact-icon">
             <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
-          <span>Ibadan, Nigeria (WAT · UTC+1)</span>
+          <span>Lagos, Nigeria (WAT · UTC+1)</span>
         </div>
         <a href="mailto:a.giwa.dev@gmail.com" class="cta-btn">
           Send a message
@@ -812,7 +1023,7 @@
   <div class="container">
     <div class="footer-inner">
       <span class="footer-name">Giwa Abdulsamad Olamide</span>
-      <span class="footer-note">AI Automation Specialist · Make.com · n8n</span>
+      <span class="footer-note">AI Automation Specialist · Make.com · n8n · Voiceflow</span>
     </div>
   </div>
 </footer>
