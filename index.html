@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Giwa Abdulsamad — AI Automation Specialist</title>
+<title>Giwa Abdulsamad | AI Automation Specialist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -490,16 +490,16 @@
     <p class="hero-eyebrow">AI Automation Specialist</p>
     <h1>I build systems<br>that run themselves.</h1>
     <p class="hero-desc">
-      End-to-end automation architect on Make.com and n8n, with chatbots built in Voiceflow. I design workflows that connect CRMs, calendars, AI agents, and communication platforms into operational infrastructure that scales — so teams spend time on work that matters.
+      End-to-end automation architect on Make.com and n8n, with chatbots built in Voiceflow. I design workflows that connect CRMs, calendars, AI agents, and communication platforms into operational infrastructure that scales, so teams spend time on work that matters.
     </p>
     <div class="hero-stats">
       <div class="stat-pill">
-        <span class="stat-num">21</span>
+        <span class="stat-num">22</span>
         <span class="stat-label">documented workflows</span>
       </div>
       <div class="stat-pill">
         <span class="stat-num">3</span>
-        <span class="stat-label">platforms — Make.com, n8n & Voiceflow</span>
+        <span class="stat-label">platforms: Make.com, n8n & Voiceflow</span>
       </div>
       <div class="stat-pill">
         <span class="stat-num">15+</span>
@@ -514,7 +514,7 @@
   <div class="container">
     <div class="section-header">
       <h2>Automation Work</h2>
-      <span class="section-count">21 workflows</span>
+      <span class="section-count">22 workflows</span>
     </div>
 
     <h3 class="group-title">AI &amp; Agents</h3>
@@ -539,18 +539,41 @@
       </div>
       <div class="project-card featured">
         <div class="card-top">
-          <span class="card-title">Voiceflow Chatbots</span>
-          <span class="platform-badge badge-voiceflow">Voiceflow</span>
+          <span class="card-title">FAQ &amp; Human-Handoff Support Chatbot</span>
+          <span class="platform-badge badge-voiceflow">Voiceflow + Make.com</span>
         </div>
-        <p class="card-desc">Conversational chatbots designed and built in Voiceflow: conversation flows, intents and responses, ready to connect to the same webhook, REST API and CRM workflows I build in Make.com and n8n.</p>
+        <p class="card-desc">A customer-support chatbot that captures the visitor's name and email up front, then answers common questions through intent routing (business hours, location, data privacy, terms of service, feature requests) with a loop back to the menu. Anything it can't match, or any request for a person, goes to a human-handoff path: the bot saves the visitor's description of their situation and POSTs it to a Make.com webhook so a human agent can follow up by email.</p>
         <div class="flow-chain">
-          <span class="flow-node trigger">User message</span>
+          <span class="flow-node trigger">Greeting + capture name / email</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Voiceflow conversation flow</span>
+          <span class="flow-node">Menu (FAQs / human / free text)</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Webhook / API call</span>
+          <span class="flow-node">Intent routing (5 FAQ intents)</span>
           <span class="flow-arrow">→</span>
-          <span class="flow-node">Reply</span>
+          <span class="flow-node">Fallback: capture situation</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">POST to Make.com webhook</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Agent follow-up by email</span>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <div class="card-top">
+          <span class="card-title">AI Lead Qualification Agent (Prime Snkrs)</span>
+          <span class="platform-badge badge-voiceflow">Voiceflow + n8n</span>
+        </div>
+        <p class="card-desc">An LLM-agent chatbot for Prime Snkrs, a Nigerian sneaker reselling brand. It qualifies leads in a natural, on-brand conversation, collecting name, email, WhatsApp number, sneaker model and size, naira budget range and urgency one question at a time, and gently resets expectations when a budget is below market price. A path tool fires only once all six fields are stored, then an API tool POSTs the structured JSON to an n8n webhook (header-key protected) so the team can follow up on WhatsApp or email.</p>
+        <div class="flow-chain">
+          <span class="flow-node trigger">Welcome message</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">LLM qualifier agent (6 fields)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">"Leads captured" path tool</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">API call: POST JSON</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">n8n webhook</span>
         </div>
       </div>
 
@@ -902,6 +925,10 @@
           <span class="skill-tag">n8n</span>
           <span class="skill-tag">Voiceflow</span>
           <span class="skill-tag">Chatbot design</span>
+          <span class="skill-tag">Intent routing</span>
+          <span class="skill-tag">LLM agents &amp; tool use</span>
+          <span class="skill-tag">Lead qualification</span>
+          <span class="skill-tag">Human handoff</span>
           <span class="skill-tag">Webhook architecture</span>
           <span class="skill-tag">Sub-scenarios</span>
           <span class="skill-tag">Router &amp; filter logic</span>
